@@ -1,0 +1,11 @@
+* text=auto
+
+*.cpp  text eol=crlf
+*.h    text eol=crlf
+*.bat  text eol=crlf
+*.ini  text eol=crlf
+*.vcxproj text eol=crlf
+*.slnx text eol=crlf
+*.md   text eol=lf
+
+*.exe binary

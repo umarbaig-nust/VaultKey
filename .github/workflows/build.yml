@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up MSVC developer environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build VaultKey
+        shell: cmd
+        run: call build.bat
+
+      - name: Build VaultKeyAdmin
+        shell: cmd
+        run: call build_admin.bat
+
+      - name: Upload binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: VaultKey-x64
+          path: |
+            VaultKey.exe
+            VaultKeyAdmin.exe
+            vaultkey.ini
+            README.md
+            LICENSE

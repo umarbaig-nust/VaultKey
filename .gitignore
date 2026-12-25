@@ -1,0 +1,38 @@
+# ---- Visual Studio ----
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+ipch/
+
+# ---- Build output ----
+x64/
+x86/
+Win32/
+Debug/
+Release/
+VaultKey/x64/
+VeracryptK/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.iobj
+*.ipdb
+*.tlog
+*.log
+*.recipe
+*.lastbuildstate
+
+# ---- Secrets ----
+# The committed vaultkey.ini at the repo root is a template only.
+# Never commit a configured copy (it contains encrypted vault passwords).
+vaultkey.local.ini
+*.hc
+
+# ---- OS ----
+Thumbs.db
+Desktop.ini
+.DS_Store

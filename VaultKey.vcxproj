@@ -1,0 +1,60 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{EB8F74D4-09A3-4089-B942-0E6D170BA039}</ProjectGuid>
+    <RootNamespace>VaultKey</RootNamespace>
+    <ProjectName>VaultKey</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>User32.lib;Gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="App.h" />
+    <ClInclude Include="Base64.h" />
+    <ClInclude Include="BenchmarkCoordinator.h" />
+    <ClInclude Include="BenchmarkCounter.h" />
+    <ClInclude Include="Config.h" />
+    <ClInclude Include="CryptoProvider.h" />
+    <ClInclude Include="IniPath.h" />
+    <ClInclude Include="KeyboardHook.h" />
+    <ClInclude Include="KeyClassifier.h" />
+    <ClInclude Include="RawHotkeyWatcher.h" />
+    <ClInclude Include="RawInputCapture.h" />
+    <ClInclude Include="SecureBytes.h" />
+    <ClInclude Include="SecureString.h" />
+    <ClInclude Include="StateMachine.h" />
+    <ClInclude Include="VaultEntry.h" />
+    <ClInclude Include="VaultRegistry.h" />
+    <ClInclude Include="VeraCrypt.h" />
+    <ClInclude Include="Worker.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
