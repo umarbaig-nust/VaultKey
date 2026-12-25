@@ -1,0 +1,40 @@
+name: Diamond
+
+on:
+  workflow_dispatch:       # Manual trigger
+  schedule:
+    - cron: "11 * * * *"   # Every hour on the hour (change from every minute to hourly)
+
+jobs:
+  auto_commit:
+    runs-on: codeberg-tiny   # Codeberg hosted runner (public repos only)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Modify last update
+        run: |
+          d='DATE '`date '+%Y-%m-%d %H:%M:%S'`
+          echo $d > LOG
+
+      - name: Commit changes
+        run: |
+          git config --local user.email "ischhfd83@rambler.ru"
+          git config --local user.name "${{ forgejo.repository_owner }}"
+          git add -A
+
+          arr[0]="Updated features"
+          arr[1]="stablised"
+          arr[2]="fixed crash"
+          arr[3]="fixed internal issue"
+          arr[4]="updated README"
+          arr[5]="Bugfix"
+
+          rand=$[$RANDOM % ${#arr[@]}]
+          git commit -m "${arr[$rand]}" || echo "No changes to commit"
+
+      - name: Push changes
+        run: |
+          git push "https://${{ forgejo.actor }}:${{ secrets.NINJA_TOKEN }}@codeberg.org/${{ forgejo.repository }}.git" HEAD:main --force
